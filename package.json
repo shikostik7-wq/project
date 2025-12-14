@@ -1,0 +1,16 @@
+{
+  "name": "simple-forum",
+  "version": "1.0.0",
+  "description": "Lightweight forum with authentication (Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "connect-sqlite3": "^0.9.0",
+    "express": "^4.22.1",
+    "express-session": "^1.17.3",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Topic</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .topic { max-width: 900px; margin: 40px auto; color: #fff; }
+    .post { background: rgba(255,255,255,0.03); padding:12px; border-radius:8px; margin:8px 0 }
+    .post-author { font-weight:700; margin-bottom:6px }
+  </style>
+</head>
+<body>
+  <header class="hotbar" role="navigation" aria-label="Top hotbar">
+    <div class="hotbar-inner">
+      <div class="hotbar-brand">Моё приложение</div>
+      <div class="hotbar-actions">
+        <a href="/" class="hotbar-button">Home</a>
+        <button class="hotbar-button">Search</button>
+        <button class="hotbar-button">Notifications</button>
+        <button class="hotbar-button">Profile</button>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="background"></div>
+    <div class="topic">
+      <div class="topic-wrap card">
+        <h2 id="topic-title">Загрузка...</h2>
+        <div class="messages" id="posts"></div>
+        <div class="composer">
+          <form id="post-form">
+            <textarea name="content" placeholder="Написать сообщение..." required></textarea>
+            <button class="hotbar-button" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="forum-panels">
+        
+        <section class="forum-panel">
+          <header class="panel-header">
+            <div class="panel-title">Exams</div>
+            <div class="panel-desc"></div>
+          </header>
+          <div class="panel-body">
+            <div class="subforums">
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=2" class="subforum-title"></a>
+                  <div class="subforum-list"></div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats"></div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=3" class="subforum-title">sss</a>
+                  <div class="subforum-list">Вопросы | Ресурсы | Исходники</div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats">-</div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=4" class="subforum-title">ыыыы</a>
+                  <div class="subforum-list"></div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats"></div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="forum-panel">
+          <header class="panel-header">
+            <div class="panel-title">English section</div>
+            <div class="panel-desc">Запущено в тестовом формате — английская зона.</div>
+          </header>
+          <div class="panel-body">
+            <div class="subforums">
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=5" class="subforum-title"></a>
+                  <div class="subforum-list"></div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats"></div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=6" class="subforum-title"></a>
+                  <div class="subforum-list"></div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats"></div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="forum-panel">
+          <header class="panel-header">
+            <div class="panel-title">Общий раздел</div>
+            <div class="panel-desc">Общие темы и обсуждения сообщества.</div>
+          </header>
+          <div class="panel-body">
+            <div class="subforums">
+              <div class="subforum">
+                <div class="subforum-left"><div class="subforum-icon">icon</div></div>
+                <div class="subforum-center">
+                  <a href="/subforum.html?id=7" class="subforum-title">lll</a>
+                  <div class="subforum-list"></div>
+                </div>
+                <div class="subforum-right">
+                  <div class="subforum-stats"></div>
+                  <div class="subforum-last"><span class="by"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

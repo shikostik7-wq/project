@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header class="hotbar" role="navigation" aria-label="Top hotbar">
+        <div class="hotbar-inner">
+            <div class="hotbar-brand">ГОВНО</div>
+            <div class="hotbar-actions">
+                <a href="/" class="hotbar-button">Home</a>
+                <a href="/topic.html?id=1" class="hotbar-button">Топик</a>
+                <button id="notificationsBtn" class="hotbar-button">Notifications <span id="notifBadge" class="notif-badge" style="display:none">0</span></button>
+                <a href="/login.html" class="hotbar-button">Войти</a>
+                <a href="/register.html" class="hotbar-button">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" role="main">
+        <div class="main-container">
+            <div class="main-left">
+                <img class="hero-image" src="/img/image.jpeg" width='800' height='500' alt="Aqtau city">
+            </div>
+            <div class="main-right">
+                <h1>лобро пожаловать на форум</h1>
+                <p>присоединяйтесь к обсуждениям - войдите или зарегистрируйтесь.</p>
+                <p>
+                    <a href="/topic.html?id=1" class="hotbar-button">Топик</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="background"></div>
+        <script src="/app.js"></script>
+        <script>
+            (async function(){
+                try{
+                    if (typeof getMe === 'function'){
+                        const me = await getMe();
+                        if (me){
+                            document.querySelectorAll('a.hotbar-button[href="/login.html"], a.hotbar-button[href="/register.html"]').forEach(e=>e.style.display='none');
+                        }
+                    }
+                }catch(e){}
+            })();
+        </script>
+</body>
+</html>

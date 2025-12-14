@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Subforum</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .topic { max-width: 900px; margin: 40px auto; color: #fff; }
+    .post { background: rgba(255,255,255,0.03); padding:12px; border-radius:8px; margin:8px 0 }
+    .post-author { font-weight:700; margin-bottom:6px }
+  </style>
+</head>
+<body>
+  <header class="hotbar" role="navigation" aria-label="Top hotbar">
+    <div class="hotbar-inner">
+      <div class="hotbar-brand">Моё приложение</div>
+      <div class="hotbar-actions">
+        <a href="/" class="hotbar-button">Home</a>
+        <a href="/topic.html?id=1" class="hotbar-button">Форум</a>
+        <button class="hotbar-button">Search</button>
+        <button class="hotbar-button">Notifications</button>
+        <button class="hotbar-button">Profile</button>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="background"></div>
+    <div class="topic">
+      <div class="topic-wrap card">
+          <h2 id="topic-title">Загрузка подраздела...</h2>
+          <div id="subforum-info" style="margin-bottom:12px;color:rgba(255,255,255,0.9);"></div>
+          <div id="topics-list" style="display:block;margin-top:8px"></div>
+        </div>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id') || params.get('section') || '1';
+      const SUBSECTION_TITLES = {
+        '2': ['Вопросы', 'Файловый архив', 'Коммерция'],
+        '3': ['Вопросы', 'Ресурсы', 'Плагины'],
+        '4': ['Вопросы', 'Файлы', 'Утилиты'],
+        '5': ['Private', 'Leaks', 'Support'],
+        '6': ['Free', 'Guides', 'Releases'],
+        '7': ['Обсуждения', 'Проекты', 'Оффтоп']
+      };
+
+      async function loadSection(sid) {
+        const container = document.querySelector('#topics-list');
+        const title = document.querySelector('#topic-title');
+        try {
+          const res = await fetch(`/api/sections/${encodeURIComponent(sid)}/topics`);
+          if (!res.ok) { container.textContent = 'Ошибка загрузки раздела'; return; }
+          const topics = await res.json();
+          title.textContent = topics.length ? (`Топики раздела (${topics.length})`) : 'Раздел — топиков нет';
+          container.innerHTML = '';
+
+          const titles = SUBSECTION_TITLES[sid] || ['Раздел A','Раздел B','Раздел C'];
+
+          const panelsWrap = document.createElement('div');
+          panelsWrap.className = 'subsections-wrap';
+          panelsWrap.style.display = 'flex'; panelsWrap.style.gap = '12px'; panelsWrap.style.marginTop = '12px';
+
+          const groups = [[],[],[]];
+          topics.forEach((t,i) => groups[i % 3].push(t));
+
+          for (let i=0;i<3;i++) {
+            const panel = document.createElement('div');
+            panel.className = 'subsection-panel card';
+            panel.style.flex = '1'; panel.style.padding = '12px';
+            const h = document.createElement('h4'); h.textContent = titles[i]; h.style.margin = '0 0 8px 0';
+            panel.appendChild(h);
+            const list = document.createElement('div');
+            if (groups[i].length === 0) {
+              const p = document.createElement('div'); p.textContent = 'Топиков пока нет'; p.style.color = 'rgba(255,255,255,0.7)';
+              list.appendChild(p);
+            } else {
+              groups[i].forEach(t => {
+                const row = document.createElement('div'); row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center'; row.style.padding='8px 0';
+                const a = document.createElement('a'); a.href = `/topic.html?id=${t.id}`; a.textContent = t.title; a.style.color = '#fff'; a.style.fontWeight = '600';
+                const meta = document.createElement('div'); meta.style.fontSize='0.85rem'; meta.style.color='rgba(255,255,255,0.8)'; meta.textContent = `${t.replies} ответов • ${t.display_name || t.author}`;
+                row.appendChild(a); row.appendChild(meta); list.appendChild(row);
+              });
+            }
+            panel.appendChild(list);
+            panelsWrap.appendChild(panel);
+          }
+
+          container.appendChild(panelsWrap);
+        } catch (e) {
+          container.textContent = 'Ошибка загрузки';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', () => loadSection(id));
+    })();
+  </script>
+</body>
+</html>

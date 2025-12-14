@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Forum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .forum { max-width: 900px; margin: 40px auto; color: #fff; }
+    #topics-list > div { margin: 8px 0; }
+    form label { display:block; margin:4px 0 }
+    textarea { width:100%; min-height:80px }
+  </style>
+</head>
+<body>
+  <header class="hotbar" role="navigation" aria-label="Top hotbar">
+    <div class="hotbar-inner">
+      <div class="hotbar-brand">Моё приложение</div>
+      <div class="hotbar-actions">
+        <a href="/" class="hotbar-button">Home</a>
+        <a href="/topic.html?id=1" class="hotbar-button">Топик</a>
+        <button class="hotbar-button">Search</button>
+        <button class="hotbar-button">Notifications</button>
+        <button class="hotbar-button">Profile</button>
+        <button id="logout" class="hotbar-button">Выйти</button>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="forum">
+      <h2>Темы</h2>
+      <div id="topics-list">Загрузка...</div>
+
+      <h3>Создать тему</h3>
+      <form id="create-topic">
+        <label>Название</label>
+        <input name="title" required>
+        <label>Первый пост</label>
+        <textarea name="content" required></textarea>
+        <p><button class="hotbar-button" type="submit">Создать</button></p>
+      </form>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
